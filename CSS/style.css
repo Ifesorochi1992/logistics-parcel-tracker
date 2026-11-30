@@ -1,0 +1,575 @@
+
+/* =================================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fb;
+    color: #17243a;
+    line-height: 1.6;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+header {
+    background-color: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.navbar {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo h2 {
+    color: #102b50;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #f28c28;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #35445c;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 0;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* Active navigation indicator */
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: #f28c28;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f28c28;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 30, 57, 0.96),
+            rgba(8, 30, 57, 0.76)
+        ),
+        url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+    padding: 80px 8%;
+}
+
+.hero-content {
+    max-width: 680px;
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #ffab52;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero-text {
+    font-size: 17px;
+    color: #e0e7f0;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   TRACKING FORM
+================================= */
+
+#trackingForm {
+    display: flex;
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 10px;
+    max-width: 570px;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+#trackingForm input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 15px;
+    color: #17243a;
+    border-radius: 7px;
+}
+
+#trackingForm button {
+    border: none;
+    background-color: #f28c28;
+    color: #ffffff;
+    padding: 15px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#trackingForm button:hover {
+    background-color: #d97413;
+    transform: translateY(-2px);
+}
+
+#errorMessage {
+    color: #ffd1d1;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* =================================
+   SERVICES SECTION
+================================= */
+
+.services {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 32px;
+    color: #102b50;
+    margin-bottom: 45px;
+}
+
+.service-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background-color: #ffffff;
+    padding: 38px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid transparent;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-bottom-color: #f28c28;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.service-card h3 {
+    color: #102b50;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background-color: #102b50;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 22px;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo h2 {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    #trackingForm {
+        flex-direction: column;
+    }
+
+    #trackingForm input,
+    #trackingForm button {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+}
+
+/* =================================
+   TRACKING PAGE STYLING
+================================= */
+
+.tracking-hero {
+    background: linear-gradient(135deg, #102b50, #1d4778);
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 7%;
+}
+
+.tracking-content {
+    max-width: 750px;
+    color: white;
+}
+
+.tracking-content h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    margin: 15px 0;
+}
+
+.tracking-content > p:not(.subtitle) {
+    color: #dce6f2;
+    margin-bottom: 25px;
+}
+
+#parcelSearchForm {
+    display: flex;
+    background: white;
+    padding: 8px;
+    border-radius: 10px;
+    gap: 8px;
+}
+
+#parcelTrackingInput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 15px;
+}
+
+#parcelSearchForm button,
+.details-button {
+    background: #f28c28;
+    color: white;
+    border: none;
+    padding: 15px 22px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#parcelSearchForm button:hover,
+.details-button:hover {
+    background: #d97413;
+}
+
+#trackError {
+    color: #ffd1d1;
+    margin-top: 12px;
+}
+
+.tracking-results {
+    min-height: 300px;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+#trackingResult {
+    max-width: 700px;
+    margin: auto;
+}
+
+#trackingResult h2 {
+    color: #102b50;
+    margin-bottom: 15px;
+}
+
+.tracking-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.tracking-card h2 {
+    margin-bottom: 20px;
+}
+
+.tracking-card p {
+    margin: 12px 0;
+    color: #526176;
+}
+
+.tracking-card .details-button {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    #parcelSearchForm {
+        flex-direction: column;
+    }
+
+    #parcelTrackingInput,
+    #parcelSearchForm button {
+        width: 100%;
+    }
+
+    .tracking-card {
+        padding: 22px;
+    }
+}
+
+/* =================================
+   SHIPMENT DETAILS PAGE
+================================= */
+
+.shipment-hero {
+    background: linear-gradient(135deg, #102b50, #1d4778);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.shipment-hero h1 {
+    font-size: clamp(35px, 5vw, 48px);
+    margin: 12px 0;
+}
+
+.shipment-hero p:not(.subtitle) {
+    color: #dce6f2;
+}
+
+.shipment-section {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.shipment-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.shipment-card h2 {
+    color: #102b50;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.shipment-card h3 {
+    color: #102b50;
+    font-size: 22px;
+    margin: 35px 0 25px;
+}
+
+.shipment-card > p {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+    color: #526176;
+}
+
+.shipment-card strong {
+    color: #102b50;
+}
+
+/* DELIVERY TIMELINE */
+
+.timeline {
+    border-left: 3px solid #dce3ec;
+    margin-left: 10px;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -35px;
+    top: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #cbd5e1;
+}
+
+.timeline-item p {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.timeline-item.completed .timeline-dot {
+    background: #f28c28;
+    box-shadow: 0 0 0 2px #f28c28;
+}
+
+.timeline-item.completed p {
+    color: #102b50;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #102b50;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #f28c28;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .shipment-section {
+        margin: 35px auto;
+        padding: 0 15px;
+    }
+
+    .shipment-card {
+        padding: 25px 20px;
+    }
+
+    .shipment-card h2 {
+        font-size: 23px;
+    }
+
+    .shipment-card h3 {
+        font-size: 19px;
+    }
+}

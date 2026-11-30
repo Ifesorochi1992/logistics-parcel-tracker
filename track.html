@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Parcel | SwiftTrack Logistics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <h2>SwiftTrack<span> Logistics</span></h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="track.html" class="active">Track Parcel</a></li>
+                <li><a href="shipment.html">Shipment Details</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Tracking Hero Section -->
+    <section class="tracking-hero">
+
+        <div class="tracking-content">
+
+            <p class="subtitle">SWIFTTRACK DELIVERY SERVICES</p>
+
+            <h1>Track Your Parcel</h1>
+
+            <p>
+                Enter your tracking number below to check
+                the current location and delivery status
+                of your shipment.
+            </p>
+
+            <!-- Parcel Search Form -->
+            <form id="parcelSearchForm">
+
+                <input
+                    type="text"
+                    id="parcelTrackingInput"
+                    placeholder="Enter tracking number e.g. STL1001"
+                >
+
+                <button type="submit">
+                    Search Parcel
+                </button>
+
+            </form>
+
+            <p id="trackError"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Tracking Results -->
+    <section class="tracking-results">
+
+        <div id="trackingResult">
+
+            <h2>Shipment Tracking</h2>
+
+            <p>
+                Your shipment information will appear here
+                after you enter a valid tracking number.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 SwiftTrack Logistics.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
